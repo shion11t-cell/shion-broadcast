@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+*.log
+AIS/sync-state/*
+!AIS/sync-state/.gitkeep
+workspace/screenshots/*.png
+workspace/screenshots/*.jpg
+workspace/screenshots/*.jpeg
+!workspace/screenshots/.gitkeep
+.DS_Store
+Thumbs.db

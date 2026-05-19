@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:typefully.com)",
+      "WebFetch(domain:x.ai)",
+      "WebFetch(domain:anthropic.com)",
+      "WebFetch(domain:openai.com)",
+      "WebFetch(domain:huggingface.co)",
+      "Bash(curl:*)",
+      "mcp__notion__notion-fetch",
+      "mcp__notion__notion-update-page",
+      "mcp__notion__notion-create-pages"
+    ]
+  }
+}
