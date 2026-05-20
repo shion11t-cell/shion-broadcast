@@ -84,27 +84,32 @@ Claude の新機能、Hermes AI 連携で X 検索できるようになった。
 
 ## §5 Typefully API 仕様
 
-**環境変数**：
-- `TYPEFULLY_API_KEY`：Typefully の API キー
-- `SHIONTABATA_SOCIAL_SET_ID`：@ShionTabata のソーシャルセット ID
+**⚠️ v2 移行済み（2026-05-20 更新）**：v1 は 2026/6/15 サンセット。v1 キーは v2 で使用不可。
 
-**エンドポイント**：`POST https://api.typefully.com/v1/drafts/`
+**環境変数**：
+- `TYPEFULLY_API_KEY`：Typefully v2 API キー
+- `SHIONTABATA_SOCIAL_SET_ID`：@ShionTabata のソーシャルセット ID（307196）
+
+**エンドポイント**：`POST https://api.typefully.com/v2/social-sets/{SHIONTABATA_SOCIAL_SET_ID}/drafts`
 
 **リクエスト例**：
 ```json
 {
-  "content": "投稿テキスト（140字以内）",
-  "schedule-date": "2026-05-19T23:00:00Z",
-  "auto-retweet-enabled": false,
-  "auto-plug-enabled": false
+  "platforms": {
+    "x": {
+      "enabled": true,
+      "posts": [{"text": "投稿テキスト（140字以内）"}]
+    }
+  },
+  "publish_at": "2026-05-20T23:00:00Z"
 }
 ```
 
-**時刻変換**：JST 08:00 → UTC 前日 23:00（`T23:00:00Z` を前日日付で指定）
+**時刻変換**：JST 08:00 → UTC 前日 23:00（`publish_at` に前日日付の `T23:00:00Z` を指定）
 
 **ヘッダー**：
 ```
-X-API-KEY: <TYPEFULLY_API_KEY>
+Authorization: Bearer <TYPEFULLY_API_KEY>
 Content-Type: application/json
 ```
 
